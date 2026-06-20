@@ -1,0 +1,26 @@
+IF salary > 70000 THEN
+   DBMS_OUTPUT.PUT_LINE('Very High salary');
+ELSIF salary > 50000 THEN
+   DBMS_OUTPUT.PUT_LINE('High salary');
+ELSE
+   DBMS_OUTPUT.PUT_LINE('Average salary');
+END IF;
+CASE dept_id
+   WHEN 10 THEN DBMS_OUTPUT.PUT_LINE('Sales');
+   WHEN 20 THEN DBMS_OUTPUT.PUT_LINE('HR');
+   ELSE DBMS_OUTPUT.PUT_LINE('Other Department');
+END CASE;
+counter := 0;
+LOOP
+   counter := counter + 1;
+   EXIT WHEN counter > 5;
+   DBMS_OUTPUT.PUT_LINE('Counter: ' || counter);
+END LOOP;
+counter := 1;
+WHILE counter <= 5 LOOP
+   DBMS_OUTPUT.PUT_LINE('Counter: ' || counter);
+   counter := counter + 1;
+END LOOP;
+FOR i IN 1..5 LOOP
+   DBMS_OUTPUT.PUT_LINE('Iteration: ' || i);
+END LOOP;

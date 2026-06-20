@@ -1,0 +1,51 @@
+// Step 1: Define the Product interface
+interface Product {
+    void showInfo();
+}
+
+// Step 2: Concrete Products
+class ConcreteProductA implements Product {
+    public void showInfo() {
+        System.out.println("This is Product A");
+    }
+}
+
+class ConcreteProductB implements Product {
+    public void showInfo() {
+        System.out.println("This is Product B");
+    }
+}
+
+// Step 3: Creator (Factory) abstract class
+abstract class Creator {
+    public abstract Product factoryMethod();
+
+    public void someOperation() {
+        Product product = factoryMethod();
+        product.showInfo();
+    }
+}
+
+// Step 4: Concrete Creators
+class ConcreteCreatorA extends Creator {
+    public Product factoryMethod() {
+        return new ConcreteProductA();
+    }
+}
+
+class ConcreteCreatorB extends Creator {
+    public Product factoryMethod() {
+        return new ConcreteProductB();
+    }
+}
+
+// Step 5: Client code
+public class FactoryMethodDemo {
+    public static void main(String[] args) {
+        Creator creatorA = new ConcreteCreatorA();
+        Creator creatorB = new ConcreteCreatorB();
+
+        creatorA.someOperation(); // Output: This is Product A
+        creatorB.someOperation(); // Output: This is Product B
+    }
+}

@@ -1,0 +1,60 @@
+// Common interface for all search strategies
+public interface SearchStrategy {
+    void search(String query);
+}
+// Keyword-based search
+public class KeywordSearch implements SearchStrategy {
+    @Override
+    public void search(String query) {
+        System.out.println("Searching products by keyword: " + query);
+        // Logic: match product name/description
+    }
+}
+
+// Category-based search
+public class CategorySearch implements SearchStrategy {
+    @Override
+    public void search(String query) {
+        System.out.println("Searching products in category: " + query);
+        // Logic: filter by category
+    }
+}
+
+// Price-based search
+public class PriceSearch implements SearchStrategy {
+    @Override
+    public void search(String query) {
+        System.out.println("Searching products by price range: " + query);
+        // Logic: parse min-max price and filter
+    }
+}
+// Factory to decide which search strategy to use
+public class SearchFactory {
+    public static SearchStrategy getSearchStrategy(String type) {
+        switch (type.toLowerCase()) {
+            case "keyword":
+                return new KeywordSearch();
+            case "category":
+                return new CategorySearch();
+            case "price":
+                return new PriceSearch();
+            default:
+                throw new IllegalArgumentException("Unknown search type: " + type);
+        }
+    }
+}
+public class ECommerceSearchDemo {
+    public static void main(String[] args) {
+        // Example: user wants keyword search
+        SearchStrategy search1 = SearchFactory.getSearchStrategy("keyword");
+        search1.search("laptop");
+
+        // Example: user wants category search
+        SearchStrategy search2 = SearchFactory.getSearchStrategy("category");
+        search2.search("electronics");
+
+        // Example: user wants price search
+        SearchStrategy search3 = SearchFactory.getSearchStrategy("price");
+        search3.search("1000-2000");
+    }
+}

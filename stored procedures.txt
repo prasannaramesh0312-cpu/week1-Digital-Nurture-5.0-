@@ -1,0 +1,8 @@
+CREATE OR REPLACE PROCEDURE procedure_name (parameter_list)
+IS
+   -- Variable declarations
+BEGIN
+   -- Executable statements
+EXCEPTION
+   -- Exception handling
+END procedure_name;

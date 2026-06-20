@@ -1,0 +1,14 @@
+public class FinancialForecast {
+    public static double forecastRevenue(double[] pastRevenues, double growthRate) {
+        double lastRevenue = pastRevenues[pastRevenues.length - 1];
+        return lastRevenue * (1 + growthRate);
+    }
+
+    public static void main(String[] args) {
+        double[] revenues = {100000, 120000, 135000}; // past 3 years
+        double growthRate = 0.10; // 10% expected growth
+
+        double nextYearRevenue = forecastRevenue(revenues, growthRate);
+        System.out.println("Forecasted Revenue for Next Year: " + nextYearRevenue);
+    }
+}
